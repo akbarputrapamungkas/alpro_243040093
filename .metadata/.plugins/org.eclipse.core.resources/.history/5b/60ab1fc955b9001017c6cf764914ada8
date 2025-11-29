@@ -1,0 +1,60 @@
+package RECORD;
+import java.util.Scanner;
+
+// 1. Definisikan class Barang
+class Barang {
+    String kode;
+    String nama;
+    double harga;
+    int stok;
+}
+
+// 2. Definisikan prosedur untuk input dan tampilkan atribut
+public class BarangApp {
+
+    static Scanner input = new Scanner(System.in);
+    static final int N = 20; // jumlah barang maksimal
+
+    // Prosedur untuk input data barang
+    static void inputBarang(Barang[] daftarBarang, int jumlah) {
+        for (int i = 0; i < jumlah; i++) {
+            System.out.println("\nData Barang ke-" + (i + 1));
+            daftarBarang[i] = new Barang();
+
+            System.out.print("Kode Barang: ");
+            daftarBarang[i].kode = input.nextLine();
+
+            System.out.print("Nama Barang: ");
+            daftarBarang[i].nama = input.nextLine();
+
+            System.out.print("Harga Barang: ");
+            daftarBarang[i].harga = Double.parseDouble(input.nextLine());
+
+            System.out.print("Stok Barang: ");
+            daftarBarang[i].stok = Integer.parseInt(input.nextLine());
+        }
+    }
+
+    // Prosedur untuk menampilkan data barang
+    static void tampilBarang(Barang[] daftarBarang, int jumlah) {
+        System.out.println("\n===== DAFTAR BARANG =====");
+        for (int i = 0; i < jumlah; i++) {
+            System.out.println("Barang ke-" + (i + 1));
+            System.out.println("Kode : " + daftarBarang[i].kode);
+            System.out.println("Nama : " + daftarBarang[i].nama);
+            System.out.println("Harga: " + daftarBarang[i].harga);
+            System.out.println("Stok : " + daftarBarang[i].stok);
+            System.out.println("-------------------------");
+        }
+    }
+
+    // 5. Program utama
+    public static void main(String[] args) {
+        Barang[] daftarBarang = new Barang[N];
+        System.out.print("Masukkan jumlah barang (max 20): ");
+        int jumlah = Integer.parseInt(input.nextLine());
+
+        inputBarang(daftarBarang, jumlah);
+        tampilBarang(daftarBarang, jumlah);
+    }
+}
